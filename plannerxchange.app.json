@@ -1,9 +1,9 @@
 {
-  "slug": "sample-advisor-tool",
-  "name": "Sample Advisor Tool",
-  "version": "0.1.0",
-  "summary": "A minimal shell-compatible starter for PlannerXchange app builds.",
-  "description": "Use this starter to build a lightweight advisor tool that relies on PlannerXchange for auth, routing, and governed publication. Add branding, legal, portability, and data scopes only when the app needs them.",
+  "slug": "transactionflow",
+  "name": "TransactionFlow",
+  "version": "1.0.0",
+  "summary": "Intelligent transaction analysis and cashflow visualization tool for financial advisors.",
+  "description": "TransactionFlow helps advisors and clients analyze transaction data through CSV import, automatic categorization, and interactive visualizations. Upload any transaction CSV file to instantly see cashflow breakdowns by category, transaction volumes, and detailed transaction tables with smart categorization.",
   "priceLabel": "Included",
   "framework": "react",
   "appRoot": ".",
@@ -18,8 +18,22 @@
   "visibility": "private",
   "dataPortabilityMode": "app_managed_nonportable",
   "egressDeclarations": [],
-  "dataIngressDeclarations": [],
+  "dataIngressDeclarations": [
+    {
+      "id": "transaction-csv-import",
+      "source": "user-upload",
+      "purpose": "Analyze transaction history and generate cashflow visualizations",
+      "dataClasses": ["transaction"],
+      "target": "browser_ephemeral_app_data",
+      "supportedModes": ["canonical_store"],
+      "canonicalEntityHints": ["transaction"],
+      "sourceFormatHints": ["csv"],
+      "notes": "CSV uploads are processed client-side for visualization. No persistent storage of client financial data."
+    }
+  ],
   "categories": [
-    "cash-flow"
+    "cash-flow",
+    "analytics",
+    "reporting"
   ]
 }

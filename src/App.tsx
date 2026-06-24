@@ -1,8 +1,9 @@
 import type { PlannerXchangeManifest, ShellRuntimeContext } from "./plannerxchange";
+import { TransactionFlow } from "./components/TransactionFlow";
 
 export function App(_: {
   context: ShellRuntimeContext;
   manifest: PlannerXchangeManifest;
-}): null {
-  return null;
+}): JSX.Element {
+  return <TransactionFlow />;
 }
